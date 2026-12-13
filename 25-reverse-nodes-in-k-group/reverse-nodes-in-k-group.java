@@ -14,29 +14,28 @@ class Solution {
         ListNode temp = head;
         while(temp != null){
             length++;
-           temp = temp.next;
+            temp = temp.next;
         }
         ListNode curr = head;
-        ListNode newHead = null;
         ListNode prevGroupTail = null;
-        while(length >= k){
+        ListNode newHead = null;
+        while(length>=k){
             ListNode groupHead = curr;
-            ListNode prev = null;
-        
-        for(int i=0; i<k; i++){
-            ListNode next = curr.next;
-            curr.next = prev;
-            prev = curr;
-            curr = next;
-        }
-        if(newHead == null){
-            newHead = prev;
-        }
-        if(prevGroupTail != null){
-            prevGroupTail.next = prev;
-        }
-        prevGroupTail = groupHead;
-        length -= k;
+            ListNode prev  = null;
+            for(int i=0; i<k; i++){
+                ListNode next = curr.next;
+                curr.next = prev;
+                prev = curr;
+                curr = next;
+            }
+            if(newHead == null){
+                newHead = prev;
+            }
+            if(prevGroupTail != null){
+                prevGroupTail.next = prev;
+            }
+            prevGroupTail = groupHead;
+            length -=k;
         }
         if(prevGroupTail != null){
             prevGroupTail.next = curr;
