@@ -10,8 +10,7 @@
  */
 class Solution {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        ArrayList<Integer> ans = new ArrayList<>();
-            
+        ArrayList<Integer> ans = new ArrayList<>();  
         ListNode temp = list1;
         while(temp != null ){
             ans.add(temp.val);
