@@ -1,14 +1,17 @@
 class Solution {
     public int singleNumber(int[] nums) {
-        HashMap<Integer,Integer> freq = new HashMap<>();
-        for(int num : nums){
-            freq.put(num,freq.getOrDefault(num,0)+1);
-        }
-        for(int num : freq.keySet()){
-            if(freq.get(num) == 1){
-                return num;
+        int ans = 0;
+        for(int bit=0; bit<32; bit++){
+            int bitcmt=0;
+            for(int num : nums){
+                if(((num >> bit) & 1 )!= 0){
+                    bitcmt++;
+                }
+            }
+            if(bitcmt % 3 != 0){
+                ans = ans | (1<<bit);
             }
         }
-        return -1;
+        return ans;
     }
 }
