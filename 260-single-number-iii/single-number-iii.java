@@ -1,15 +1,19 @@
 class Solution {
     public int[] singleNumber(int[] nums) {
-        HashMap<Integer,Integer> freq = new HashMap<>();
-          ArrayList<Integer> ans = new ArrayList<>();
-          for(int i=0; i<nums.length; i++){
-              freq.put(nums[i],freq.getOrDefault(nums[i],0)+1);
-          }
-          for(int num : freq.keySet()){
-              if(freq.get(num) == 1){
-                 ans.add(num);
-              }
-          }
-          return ans.stream().mapToInt(Integer::intValue).toArray();
+        int xor = 0;
+        for(int i=0; i<nums.length; i++){
+            xor = xor^nums[i];
+        }
+        int rightmost = (xor & xor-1) ^ xor;
+        int b1 = 0;
+        int b2 = 0;
+         for(int i=0; i<nums.length; i++){
+            if((nums[i] & rightmost) != 0){
+                b1 = b1^nums[i];
+            } else {
+                b2 = b2^nums[i];
+            }
+         }
+         return new int[]{b1,b2};
     }
 }
